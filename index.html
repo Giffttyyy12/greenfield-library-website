@@ -1,211 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Greenfield Library App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenfield Library</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f6fb;
-    }
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6fb;
+}
 
-    /* LOGIN SCREEN */
-    .center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
+/* LOGIN */
+.center{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
 
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-      width: 300px;
-      text-align: center;
-    }
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  width:320px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
 
-    input {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-    }
+input,button{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+}
 
-    button {
-      width: 100%;
-      padding: 10px;
-      background: #1e3a8a;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-top: 5px;
-    }
+button{
+  background:#1e3a8a;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
 
-    /* DASHBOARD */
-    header {
-      background: #1e3a8a;
-      color: white;
-      padding: 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+/* HEADER */
+header{
+  background:#1e3a8a;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-    .container {
-      padding: 20px;
-      max-width: 800px;
-      margin: auto;
-    }
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 15px;
-    }
+.logo img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+}
 
-    .box {
-      background: white;
-      padding: 15px;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    }
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:15px;
+}
 
-    ul {
-      list-style: none;
-      padding: 0;
-    }
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+}
 
-    li {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px;
-      background: #f1f5f9;
-      margin: 5px 0;
-      border-radius: 6px;
-    }
+/* BOOK */
+.book{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-    .delete {
-      background: red;
-      color: white;
-      border: none;
-      padding: 5px 8px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-  </style>
+.del{
+  background:red;
+  color:white;
+  border:none;
+  padding:5px 8px;
+  cursor:pointer;
+}
+
+/* SECTION CARD */
+.section{
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+</style>
+
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="loginPage" class="center">
+<!-- LOGIN -->
+<div id="login" class="center">
   <div class="card">
     <h2>📚 Library Login</h2>
-    <input id="username" placeholder="Username">
-    <input id="password" type="password" placeholder="Password">
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
     <button onclick="login()">Login</button>
-    <p style="font-size:12px;color:gray;">Demo: admin / 1234</p>
+    <p style="font-size:12px;color:gray;">admin / 1234</p>
   </div>
 </div>
 
-<!-- DASHBOARD -->
+<!-- APP -->
 <div id="app" style="display:none;">
 
-  <header>
-    <h2>📚 Greenfield Library</h2>
-    <button onclick="logout()">Logout</button>
-  </header>
-
-  <div class="container">
-
-    <div class="grid">
-
-      <div class="box">
-        <h3>Add Book</h3>
-        <input id="bookTitle" placeholder="Enter book title">
-        <button onclick="addBook()">Add Book</button>
-      </div>
-
-      <div class="box">
-        <h3>Book List</h3>
-        <ul id="bookList"></ul>
-      </div>
-
-    </div>
-
+<header>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Book_icon_%28closed%29.png">
+    <h3>Greenfield Library</h3>
   </div>
+
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <!-- ABOUT -->
+  <div class="section">
+    <h3>📖 About</h3>
+    <p>Greenfield Library is a modern academic library designed to support students with access to quality learning resources, research materials, and digital content.</p>
+  </div>
+
+  <!-- MISSION & VISION -->
+  <div class="section">
+    <h3>📌 Mission & Vision</h3>
+    <p><b>Mission:</b> To provide accessible academic resources for students.</p>
+    <p><b>Vision:</b> To become a leading digital knowledge hub for learning.</p>
+  </div>
+
+  <!-- E-RESOURCES -->
+  <div class="section">
+    <h3>💻 E-Resources</h3>
+    <div class="grid">
+      <div class="card">📘 E-Books</div>
+      <div class="card">📄 Journals</div>
+      <div class="card">🧠 Research Papers</div>
+      <div class="card">📝 Past Questions</div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="section">
+    <h3>📰 News & Events</h3>
+    <p>📢 Library Week coming soon</p>
+    <p>📚 New digital resources added</p>
+  </div>
+
+  <!-- ADD BOOK -->
+  <div class="section">
+    <h3>➕ Add Book</h3>
+    <input id="bookInput" placeholder="Enter book title">
+    <button onclick="addBook()">Add Book</button>
+  </div>
+
+  <!-- BOOK LIST -->
+  <h3>📚 Books</h3>
+  <div class="grid" id="bookList"></div>
+
+</div>
 
 </div>
 
 <script>
-  // CHECK LOGIN
-  if(localStorage.getItem("loggedIn") === "true"){
-    showApp();
+
+let books = JSON.parse(localStorage.getItem("books")) || [];
+
+/* LOGIN */
+function login(){
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if(u==="admin" && p==="1234"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+    render();
+  } else {
+    alert("Wrong login");
   }
+}
 
-  function login(){
-    let u = document.getElementById("username").value;
-    let p = document.getElementById("password").value;
+/* LOGOUT */
+function logout(){
+  location.reload();
+}
 
-    if(u === "admin" && p === "1234"){
-      localStorage.setItem("loggedIn", "true");
-      showApp();
-    } else {
-      alert("Wrong login details");
-    }
-  }
-
-  function showApp(){
-    document.getElementById("loginPage").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    loadBooks();
-  }
-
-  function logout(){
-    localStorage.removeItem("loggedIn");
-    location.reload();
-  }
-
-  // BOOK SYSTEM
-  let books = JSON.parse(localStorage.getItem("books")) || [];
-
-  function addBook(){
-    let title = document.getElementById("bookTitle").value;
-
-    if(title){
-      books.push(title);
-      localStorage.setItem("books", JSON.stringify(books));
-      document.getElementById("bookTitle").value = "";
-      loadBooks();
-    }
-  }
-
-  function deleteBook(i){
-    books.splice(i,1);
+/* ADD BOOK */
+function addBook(){
+  let val = document.getElementById("bookInput").value;
+  if(val){
+    books.push(val);
     localStorage.setItem("books", JSON.stringify(books));
-    loadBooks();
+    document.getElementById("bookInput").value="";
+    render();
   }
+}
 
-  function loadBooks(){
-    let list = document.getElementById("bookList");
-    list.innerHTML = "";
+/* DELETE */
+function del(i){
+  books.splice(i,1);
+  localStorage.setItem("books", JSON.stringify(books));
+  render();
+}
 
-    books.forEach((b,i) => {
-      list.innerHTML += `
-        <li>
-          ${b}
-          <button class="delete" onclick="deleteBook(${i})">X</button>
-        </li>
-      `;
-    });
-  }
+/* RENDER */
+function render(){
+  let list = document.getElementById("bookList");
+  list.innerHTML="";
+
+  books.forEach((b,i)=>{
+    list.innerHTML += `
+      <div class="book">
+        <span>📘 ${b}</span>
+        <button class="del" onclick="del(${i})">X</button>
+      </div>
+    `;
+  });
+}
+
 </script>
 
 </body>
