@@ -1,139 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Greenfield University Library</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenfield Library App</title>
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+    }
 
-<style>
-body {
-    font-family: 'Poppins', sans-serif;
-    margin: 0;
-    background-color: #f5f7fa;
-}
+    /* LOGIN SCREEN */
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
 
-header {
-    background: linear-gradient(to right, #002147, #00509e);
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
 
-nav {
-    display: flex;
-    justify-content: center;
-    background-color: #003366;
-    padding: 10px;
-}
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
 
-nav a {
-    color: white;
-    margin: 0 15px;
-    text-decoration: none;
-    font-weight: 600;
-}
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
 
-nav a:hover {
-    color: #ffd700;
-}
+    /* DASHBOARD */
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-.hero {
-    text-align: center;
-    padding: 50px;
-    background-color: #e3ecf7;
-}
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
 
-.hero h1 {
-    margin-bottom: 10px;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
 
-.container {
-    padding: 30px;
-}
+    .box {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
 
-.card {
-    background: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
+    ul {
+      list-style: none;
+      padding: 0;
+    }
 
-.resources ul {
-    list-style-type: square;
-}
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px;
+      background: #f1f5f9;
+      margin: 5px 0;
+      border-radius: 6px;
+    }
 
-.news p {
-    margin: 8px 0;
-}
-
-footer {
-    background-color: #002147;
-    color: white;
-    text-align: center;
-    padding: 15px;
-    margin-top: 20px;
-}
-</style>
+    .delete {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Greenfield University Library</h1>
-    <p>Empowering Knowledge, Inspiring Excellence</p>
-</header>
+<!-- LOGIN SCREEN -->
+<div id="loginPage" class="center">
+  <div class="card">
+    <h2>📚 Library Login</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p style="font-size:12px;color:gray;">Demo: admin / 1234</p>
+  </div>
+</div>
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#mission">Mission & Vision</a>
-    <a href="#resources">E-Resources</a>
-    <a href="#news">News & Events</a>
-</nav>
+<!-- DASHBOARD -->
+<div id="app" style="display:none;">
 
-<section class="hero">
-    <h1>Welcome to the Digital Library</h1>
-    <p>Access books, journals, and research materials anytime, anywhere.</p>
-</section>
+  <header>
+    <h2>📚 Greenfield Library</h2>
+    <button onclick="logout()">Logout</button>
+  </header>
 
-<div class="container">
+  <div class="container">
 
-    <div class="card" id="about">
-        <h2>About the Library</h2>
-        <p>The Greenfield University Library is a modern academic hub providing access to physical and digital resources that support teaching, learning, and research.</p>
+    <div class="grid">
+
+      <div class="box">
+        <h3>Add Book</h3>
+        <input id="bookTitle" placeholder="Enter book title">
+        <button onclick="addBook()">Add Book</button>
+      </div>
+
+      <div class="box">
+        <h3>Book List</h3>
+        <ul id="bookList"></ul>
+      </div>
+
     </div>
 
-    <div class="card" id="mission">
-        <h2>Mission & Vision</h2>
-        <p><strong>Mission:</strong> To deliver high-quality information services and resources that enhance academic excellence.</p>
-        <p><strong>Vision:</strong> To be a globally recognized academic library known for innovation and accessibility.</p>
-    </div>
-
-    <div class="card resources" id="resources">
-        <h2>E-Resources</h2>
-        <ul>
-            <li>📚 E-Books Collection</li>
-            <li>📖 Online Journals (JSTOR, ScienceDirect)</li>
-            <li>💻 Research Databases</li>
-            <li>📂 Institutional Repository</li>
-        </ul>
-    </div>
-
-    <div class="card news" id="news">
-        <h2>News & Events</h2>
-        <p>📌 Library Orientation – April 10</p>
-        <p>📌 Research Skills Workshop – April 15</p>
-        <p>📌 Weekly New Arrivals Update</p>
-    </div>
+  </div>
 
 </div>
 
-<footer>
-    <p>© 2026 Greenfield University Library | All Rights Reserved</p>
-</footer>
+<script>
+  // CHECK LOGIN
+  if(localStorage.getItem("loggedIn") === "true"){
+    showApp();
+  }
+
+  function login(){
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+
+    if(u === "admin" && p === "1234"){
+      localStorage.setItem("loggedIn", "true");
+      showApp();
+    } else {
+      alert("Wrong login details");
+    }
+  }
+
+  function showApp(){
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    loadBooks();
+  }
+
+  function logout(){
+    localStorage.removeItem("loggedIn");
+    location.reload();
+  }
+
+  // BOOK SYSTEM
+  let books = JSON.parse(localStorage.getItem("books")) || [];
+
+  function addBook(){
+    let title = document.getElementById("bookTitle").value;
+
+    if(title){
+      books.push(title);
+      localStorage.setItem("books", JSON.stringify(books));
+      document.getElementById("bookTitle").value = "";
+      loadBooks();
+    }
+  }
+
+  function deleteBook(i){
+    books.splice(i,1);
+    localStorage.setItem("books", JSON.stringify(books));
+    loadBooks();
+  }
+
+  function loadBooks(){
+    let list = document.getElementById("bookList");
+    list.innerHTML = "";
+
+    books.forEach((b,i) => {
+      list.innerHTML += `
+        <li>
+          ${b}
+          <button class="delete" onclick="deleteBook(${i})">X</button>
+        </li>
+      `;
+    });
+  }
+</script>
 
 </body>
 </html>
